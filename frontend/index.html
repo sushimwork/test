@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdversaryForge - Adversarial Test Design Workbench</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-200 h-screen flex flex-col overflow-hidden">
+
+  <!-- Top bar -->
+  <header class="flex flex-wrap items-center gap-3 px-4 py-2.5 border-b border-slate-800 bg-slate-900/80">
+    <div class="flex items-center gap-2 mr-2">
+      <div class="w-7 h-7 rounded bg-emerald-500/20 border border-emerald-500/50 flex items-center justify-center text-emerald-400 font-bold">AF</div>
+      <div>
+        <div class="font-semibold leading-tight tracking-tight">AdversaryForge</div>
+        <div class="text-[10px] text-slate-500 leading-tight">adversarial test design and offline validation</div>
+      </div>
+    </div>
+    <select id="preset-select" class="bg-slate-800 border border-slate-700 rounded px-2 py-1.5 text-sm max-w-xs" title="Preset"></select>
+    <button id="btn-analyze" class="px-3 py-1.5 text-sm rounded border border-slate-600 hover:bg-slate-800">Analyze Intended</button>
+    <button id="btn-run" class="px-4 py-1.5 text-sm rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow">Run Adversarial Suite</button>
+    <button id="btn-export" class="px-3 py-1.5 text-sm rounded border border-slate-600 hover:bg-slate-800">Export Polygon .ZIP + Report</button>
+    <div class="ml-auto flex items-center gap-3 text-xs text-slate-400">
+      <span id="busy-indicator" class="hidden items-center gap-2 text-amber-300"><span class="spinner"></span><span id="busy-text">Working...</span></span>
+      <span id="health-indicator">checking backend...</span>
+    </div>
+  </header>
+
+  <div id="warn-banner" class="hidden px-4 py-2 text-sm bg-rose-900/40 text-rose-200 border-b border-rose-800"></div>
+
+  <!-- Workbench -->
+  <main class="flex-1 min-h-0 flex">
+    <!-- Left pane -->
+    <section class="w-5/12 min-w-[360px] border-r border-slate-800 flex flex-col min-h-0">
+      <nav id="left-tabs" class="flex border-b border-slate-800 bg-slate-900/50 text-sm">
+        <button data-tab="intended" class="tab-btn">Intended Solution</button>
+        <button data-tab="candidates" class="tab-btn">Candidates</button>
+        <button data-tab="constraints" class="tab-btn">Constraints</button>
+      </nav>
+      <div id="left-body" class="flex-1 min-h-0 overflow-auto p-3"></div>
+    </section>
+
+    <!-- Right pane -->
+    <section class="flex-1 min-w-0 flex flex-col min-h-0">
+      <nav id="right-tabs" class="flex border-b border-slate-800 bg-slate-900/50 text-sm">
+        <button data-tab="matrix" class="tab-btn">Kill Matrix &amp; Diff</button>
+        <button data-tab="minimizer" class="tab-btn">Failure Minimizer</button>
+        <button data-tab="stress" class="tab-btn">Stress Test</button>
+        <button data-tab="report" class="tab-btn">Analysis &amp; Audit Report</button>
+      </nav>
+      <div id="right-body" class="flex-1 min-h-0 overflow-auto p-4"></div>
+    </section>
+  </main>
+
+  <div id="toast-root" class="fixed top-3 right-3 z-50 flex flex-col gap-2"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
