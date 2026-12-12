@@ -1,0 +1,10 @@
+[project]
+name = "my-app"
+version = "0.1.0"
+dependencies = [
+    "fastapi",
+    # add your other packages here
+]
+
+[tool.vercel]
+entrypoint = "backend.main:app"
